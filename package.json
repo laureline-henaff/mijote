@@ -1,7 +1,7 @@
 {
-  "name": "gestion-repas",
+  "name": "mijote",
   "version": "1.0.0",
-  "description": "Projet RTAI",
+  "description": "Planificateur de menus, recettes et ingrédients",
   "private": "true",
   "main": "server.js",
   "scripts": {
