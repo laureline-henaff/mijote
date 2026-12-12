@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:11.4.14
+    image: mariadb:13.1.2
     environment:
       MARIADB_DATABASE: mijote_ci
       MARIADB_USER: mijote
@@ -13,7 +13,7 @@ services:
       retries: 20
 
   app:
-    image: node:26.14.0-bookworm
+    image: node:26.15.0-bookworm
     working_dir: /workspace
     volumes:
       - ./:/workspace
