@@ -16,7 +16,7 @@ services:
     image: node:24.24.0-bookworm
     working_dir: /workspace
     volumes:
-      - ../..:/workspace
+      - ./:/workspace
     depends_on:
       db:
         condition: service_healthy

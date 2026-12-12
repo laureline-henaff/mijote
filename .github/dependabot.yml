@@ -11,7 +11,7 @@ updates:
           - patch
 
   - package-ecosystem: docker-compose
-    directory: /.github/ci
+    directory: /
     schedule:
       interval: weekly
 
