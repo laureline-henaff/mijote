@@ -120,10 +120,12 @@ async function migrate() {
         await connection.commit()
         console.log(`Migration completed successfully!`)
     } catch (error) {
-        await connection.rollback()
+        process.exitCode = 1
+        if (connection) await connection.rollback()
         console.error(`Error running migration: ${error.message}`)
     } finally {
-        process.emit('SIGINT')
+        connection?.release()
+        await pool.end()
     }
 }
 
