@@ -16,7 +16,7 @@ jobs:
     env:
       COMPOSE_FILE: .github/ci/docker-compose.yml
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
