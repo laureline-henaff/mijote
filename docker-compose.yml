@@ -13,7 +13,7 @@ services:
       retries: 20
 
   app:
-    image: node:24.24.0-bookworm
+    image: node:26.14.0-bookworm
     working_dir: /workspace
     volumes:
       - ./:/workspace
