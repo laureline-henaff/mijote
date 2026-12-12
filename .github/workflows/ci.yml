@@ -13,8 +13,6 @@ jobs:
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      COMPOSE_FILE: .github/ci/docker-compose.yml
     steps:
       - uses: actions/checkout@v7
         with:
