@@ -147,9 +147,11 @@ async function seed() {
         console.log(`Seeding completed successfully`)
     } catch (err) {
         console.error(`Error running seeder: ${err.message}`)
-        await connection.rollback()
+        process.exitCode = 1
+        if (connection) await connection.rollback()
     } finally {
-        process.emit('SIGINT')
+        connection?.release()
+        await pool.end()
     }
 }
 

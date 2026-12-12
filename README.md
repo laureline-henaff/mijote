@@ -16,7 +16,7 @@ Projet réalisé par le Groupe 3 (Laurine, Laureline, Christophe).
 ## Stack technique
 
 - **Back-end** : Node.js, Express, mysql2, dotenv, morgan
-- **Front-end** : HTML, Bootstrap 5, jQuery, Chart.js
+- **Front-end** : HTML, Bootstrap 5, Bootstrap Icons, jQuery, Chart.js
 - **Base de données** : MariaDB (ou MySQL)
 
 ## Installation
@@ -25,13 +25,19 @@ Projet réalisé par le Groupe 3 (Laurine, Laureline, Christophe).
 
 2. Mettre à jour le fichier `.env` avec les paramètres de connexion.
 
-3. Installer les dépendances du projet : `npm install`.
+3. Installer les dépendances du projet : `npm ci`.
 
-4. Exécuter `npm run migrate` pour créer les tables et remplir la base avec des données d’exemple.
+4. Sur une base de développement, exécuter `npm run migrate` pour recréer les tables et charger les données d’exemple. Cette commande efface les données existantes dans ces tables.
 
 5. Démarrer le serveur avec `npm start` ou `npm run dev`. Le script `dev` nécessite nodemon installé en global : `npm install -g nodemon`.
 
 6. L’application est accessible sur http://127.0.0.1:3000/. Le port correspond à la variable `PORT` du `.env`.
+
+## Mises à jour de versions
+
+Dependabot vérifie chaque semaine les dépendances npm du serveur et du front, les actions GitHub et les images Node.js et MariaDB utilisées par la CI. Il ouvre des PR séparées pour les mises à jour majeures.
+
+La CI exécute la migration du schéma et le chargement des données d’exemple sur une base MariaDB jetable. Elle vérifie ensuite les réponses de l’API et le chargement des ressources front servies par Express.
 
 ## Structure du projet
 

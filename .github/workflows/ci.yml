@@ -1,0 +1,28 @@
+name: CI Mijote
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      COMPOSE_FILE: .github/ci/docker-compose.yml
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Tester npm, MariaDB et le démarrage de l’application
+        run: docker compose run --rm -T app bash .github/ci/smoke.sh
+
+      - name: Supprimer la base de test
+        if: always()
+        run: docker compose down --volumes
