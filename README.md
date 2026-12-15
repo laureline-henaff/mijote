@@ -33,11 +33,11 @@ Projet réalisé par le Groupe 3 (Laurine, Laureline, Christophe).
 
 6. L’application est accessible sur http://127.0.0.1:3000/. Le port correspond à la variable `PORT` du `.env`.
 
-## Mises à jour de versions
+## Maintenance Mijote
 
-Dependabot vérifie chaque semaine les dépendances npm du serveur et du front, les actions GitHub et les images Node.js et MariaDB utilisées par la CI. Il ouvre des PR séparées pour les mises à jour majeures.
+Le workflow **Maintenance Mijote** lance Renovate chaque semaine pour mettre à jour les dépendances npm, les actions GitHub et les images Node.js et MariaDB dans Docker Compose. Il est aussi possible de lancer cette vérification depuis l’onglet **Actions**, en mode simulation par défaut.
 
-La CI exécute la migration du schéma et le chargement des données d’exemple sur une base MariaDB jetable. Elle vérifie ensuite les réponses de l’API et le chargement des ressources front servies par Express.
+Sur les pull requests vers `main` et les pushs sur `main`, le même workflow exécute la migration du schéma et le chargement des données d’exemple sur une base MariaDB jetable. Il vérifie ensuite les réponses de l’API et le chargement des ressources front servies par Express.
 
 ## Structure du projet
 
